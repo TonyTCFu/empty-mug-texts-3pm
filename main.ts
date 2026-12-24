@@ -10,7 +10,8 @@ if (ENTRY.length > LIMIT) {
   throw new Error(`Entry is ${ENTRY.length} characters; limit is ${LIMIT}.`);
 }
 
-mkdirSync("output", { recursive: true });
-writeFileSync("output/entry.txt", ENTRY + "\n", "utf8");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
 console.log(`${ENTRY.length}/${LIMIT} characters`);
 console.log(ENTRY);
